@@ -34,7 +34,7 @@ the app has no internet permission.
 
 ## Install
 
-1. Download `app-debug.apk` from the latest [Release](../../releases).
+1. Download `Anchor-<version>.apk` from the latest [Release](../../releases).
 2. Allow installing from unknown sources and install it.
 3. Open Anchor and turn it on under Settings > Accessibility > Installed apps.
    If it is greyed out: App info > menu > Allow restricted settings.

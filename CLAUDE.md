@@ -18,7 +18,7 @@ Bruno draws on the tablet: a reference image stays on screen, or paper sits over
    and always ready-to-paste text: a commit message per upload/removal; release tag, title, description.
 
 ## Features per version
-- **v1.0 (code complete)**
+- **v1.0 (released)**
   - Orientation per app: chosen apps always landscape or portrait, all others follow auto-rotate.
   - Keep screen on: switch; off = system timeout applies; on = never sleeps. Resets to off on restart.
   - Touch lock: full-screen overlay swallows touches. Unlock with volume keys and/or triple tap.
@@ -52,8 +52,11 @@ Bruno draws on the tablet: a reference image stays on screen, or paper sits over
 buttons | `Ui` view helpers.
 
 ## Current status
-- All v1.0 code is written but has never been compiled or run by its author (no Android SDK in the cloud
-  session). Expect possible compile errors on the first Actions build.
+- v1.0.0 compiled on the first Actions build and is published as a Release (2026-11-03). Nobody has
+  reported testing it on the tablet yet.
+- 1.0.1 (not released): touch lock now also covers the navigation bar (it left the 3-button bar
+  tappable), holding a volume key to unlock no longer changes the volume, and the settings screen
+  follows changes made from the floating button or notification.
 - The earlier standalone orientation prototype was tested by Bruno on the tablet (that is how the
   stuck-landscape bug was found); the fix is untested. Keep-awake, lock, bubble and notification: untested.
 - Bruno has a GitHub repo for Anchor and knows how to run the workflow and publish a release.
@@ -62,9 +65,9 @@ buttons | `Ui` view helpers.
   "Unrestricted"; the service may be greyed out until "Allow restricted settings" is granted.
 
 ## Next steps
-1. Run the Build APK workflow, fix compile errors (ask Bruno for the last ~30 log lines if needed).
+1. Run the Build APK workflow on `main` after merging changes.
 2. Bruno tests on the tablet. Checklist: configured app locks and leaving it restores auto-rotate; keep-awake
-   on/off; lock released by volume, by triple tap and by screen off; bubble drag, edge snap, panel,
+   on/off; lock covers the 3-button bar, and is released by volume, by triple tap and by screen off; bubble drag, edge snap, panel,
    outside-tap close; notification actions and permission prompt; light and dark mode.
-3. Fix what the test finds, bump `versionCode`/`versionName`, publish the v1.0.0 Release.
+3. Fix what the test finds, bump `versionCode`/`versionName`, publish the next Release.
 4. Consider adding a Gradle wrapper so `./gradlew assembleDebug` works locally, then discuss v1.1 with Bruno.
