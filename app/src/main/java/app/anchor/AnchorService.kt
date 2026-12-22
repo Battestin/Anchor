@@ -290,6 +290,9 @@ class AnchorService : AccessibilityService() {
             PixelFormat.TRANSLUCENT
         )
         lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+        // By default Android lays windows out above the navigation bar, which would leave
+        // Back, Home and Recents tappable by a resting palm. Cover the bars as well.
+        lp.fitInsetsTypes = 0
 
         taps.clear()
         wm.addView(root, lp)
@@ -372,10 +375,14 @@ class AnchorService : AccessibilityService() {
     override fun onKeyEvent(event: KeyEvent): Boolean {
         val key = event.keyCode
         if (key != KeyEvent.KEYCODE_VOLUME_UP && key != KeyEvent.KEYCODE_VOLUME_DOWN) return false
-        // Swallow the key-up that follows the press that unlocked us.
-        if (event.action == KeyEvent.ACTION_UP && swallowKeyUp) {
-            swallowKeyUp = false
-            return true
+        // Swallow the rest of the press that unlocked us (repeats while held, then
+        // the key-up), so unlocking never changes the volume.
+        if (swallowKeyUp) {
+            if (event.action == KeyEvent.ACTION_UP) {
+                swallowKeyUp = false
+                return true
+            }
+            if (event.repeatCount > 0) return true
         }
         if (lockOverlay == null || !Config.unlockVolume(cfg)) return false
         if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {

@@ -25,6 +25,9 @@ class MainActivity : Activity() {
     private val styleChecks = LinkedHashMap<Int, TextView>()
     private var binding = false
 
+    // Keeps the switches right when the floating button or notification changes a setting.
+    private val prefListener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ -> refreshUi() }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         cfg = Config.prefs(this)
@@ -148,7 +151,13 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        cfg.registerOnSharedPreferenceChangeListener(prefListener)
         refreshUi()
+    }
+
+    override fun onPause() {
+        cfg.unregisterOnSharedPreferenceChangeListener(prefListener)
+        super.onPause()
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
